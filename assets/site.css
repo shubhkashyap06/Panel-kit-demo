@@ -128,17 +128,8 @@ button { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------ hero */
 
-.hero { position: relative; min-height: 100vh; padding: 132px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; padding: 150px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
 .hero > *:not(.aurora) { position: relative; z-index: 5; }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 12px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 500; color: #ffd9c2;
-  background: rgba(255, 107, 74, 0.1);
-  border: 1px solid rgba(255, 107, 74, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.chip .spark { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 10px var(--coral); }
 .hero-title {
   margin: 26px 0 0 !important;
   font-size: 64px !important;
@@ -344,6 +335,24 @@ button { font: inherit; color: inherit; }
 .faq code, .lede code, .card code { font-family: var(--mono); font-size: 0.88em; color: #f2d6a6; background: rgba(255, 255, 255, 0.05); padding: 1px 5px; border-radius: 4px; }
 
 /* closing band + footer */
+/* ------------------------------------------------------------ developer note */
+.dev-note { max-width: 860px; margin: 0 auto; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+.dev-note::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 90%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 47, 58, 0.16), rgba(255, 179, 71, 0.06) 60%, transparent); filter: blur(20px); }
+.dev-note > * { position: relative; }
+.dev-note .h2 { font-size: 34px !important; max-width: 640px; }
+.dev-body { margin-top: 22px; display: grid; gap: 14px; }
+.dev-body p { margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--text-2); }
+.dev-sign { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.dev-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 15px; color: #fff; background: var(--warm); box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.18), 0 8px 24px rgba(255, 47, 58, 0.25); }
+.dev-who { display: grid; gap: 2px; margin-right: auto; }
+.dev-who strong { font-size: 15.5px; font-weight: 600; }
+.dev-who small { font-size: 13px; color: var(--muted); }
+.dev-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.dev-links a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: var(--text-2); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); transition: color .15s, border-color .15s, background .15s; }
+.dev-links a:hover { color: #fff; border-color: rgba(255, 107, 74, 0.5); background: rgba(255, 107, 74, 0.08); }
+.dev-links svg { width: 15px; height: 15px; }
+@media (max-width: 640px) { .dev-note { padding: 30px 22px 26px; } .dev-note .h2 { font-size: 27px !important; } .dev-body p { font-size: 15.5px; } .dev-who { margin-right: 0; flex: 1; min-width: 0; } .dev-links { width: 100%; } }
+
 .closing { position: relative; overflow: hidden; padding: 130px 24px 120px; text-align: center; }
 .closing > *:not(.aurora) { position: relative; z-index: 5; }
 .closing .aurora::after { background: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 20%, rgba(7, 8, 10, 0.8) 75%, var(--bg) 100%); }
