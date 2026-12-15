@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PanelKit: let your clients edit their own website</title>
+  <meta name="description" content="PanelKit is a headless CMS for builders and freelancers. Add one script tag to any website, and your clients edit text, images and news themselves, live, without a redeploy.">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="PanelKit: every word on your site, one click away">
+  <meta property="og:description" content="The headless CMS for builders and freelancers. One script tag, live editing, your own Firebase.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff6b4a"/><stop offset="1" stop-color="#ff2f3a"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1b1d22"/><rect x="8.5" y="7" width="5.5" height="18" rx="2.75" fill="#f7f5f0"/><path d="M16.7 7H18a5.5 5.5 0 0 1 0 11H16.7a1.2 1.2 0 0 1-1.2-1.2V8.2a1.2 1.2 0 0 1 1.2-1.2Z" fill="url(#warm)"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 7 17 2.5-7.5L21 11Z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9 17 4a2.1 2.1 0 0 1 3 3l-7.9 7.94"/><path d="M7.07 14.94C5.4 14.94 4 16.3 4 18c0 1.33-2 2-2 2 1 1 2.3 2 4 2a4 4 0 0 0 4-4c0-1.66-1.34-3.06-2.93-3.06Z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="PanelKit home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Panel<span class="kit">Kit</span></span></a>
+    <div class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#developers">Developers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/shubhkashyap06/Panel-Kit#readme">Docs</a>
+    </div>
+    <div class="nav-right">
+      <a class="quiet" href="https://github.com/shubhkashyap06/Panel-Kit">GitHub</a>
+      <a class="pill-cta" href="demo.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Live demo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================================================================ hero -->
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><i class="blade b1"></i><i class="blade b2"></i><i class="blade b3"></i><i class="blade b4"></i><i class="blade b5"></i></div>
+
+    <a class="chip" href="#setup"><span class="spark"></span>New: set up your own PanelKit in 5 minutes</a>
+
+    <h1 class="hero-title">Every word on your site,<br>one <span class="warm-word">click</span> away.</h1>
+    <p class="hero-sub">PanelKit is the headless CMS for builders and freelancers. Add one script tag to any website, and your clients edit text, images and news themselves, live, without a redeploy.</p>
+
+    <div class="keys">
+      <a class="keycap" href="demo.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Try the live demo</a>
+      <a class="keycap" href="#setup"><svg aria-hidden="true"><use href="#i-term"/></svg>Set up in 5 minutes</a>
+    </div>
+    <p class="install"><b>npm run setup</b><span class="sep">·</span><span class="alt">in a clone of github.com/shubhkashyap06/Panel-Kit</span></p>
+
+    <div class="glass palette" aria-label="Example: editing a website headline in PanelKit">
+      <div class="pal-top">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <div class="pal-query"><span class="field-name">Hero › Headline ›&nbsp;</span><span id="typed">Admissions open for 2027</span><span class="caret"></span></div>
+        <span class="mode">Live editor</span>
+      </div>
+      <div class="pal-rows">
+        <div class="row active">
+          <span class="ri"><svg aria-hidden="true"><use href="#i-pen"/></svg></span>
+          <span class="label"><b>Edit</b> hero headline <span class="arg">greenfield-school.in</span></span>
+          <span class="kbd">⌘ S</span>
+        </div>
+        <div class="row">
+          <span class="ri"><svg aria-hidden="true"><use href="#i-news"/></svg></span>
+          <span class="label"><b>News</b> <span class="arg">3 stories</span></span>
+          <span class="status live">Published</span>
+        </div>
+        <div class="row">
+          <span class="ri"><svg aria-hidden="true"><use href="#i-table"/></svg></span>
+          <span class="label"><b>Fees</b> table <span class="arg">2026–27</span></span>
+          <span class="status draft">Draft</span>
+        </div>
+        <div class="row">
+          <span class="ri"><svg aria-hidden="true"><use href="#i-user"/></svg></span>
+          <span class="label"><b>Invite</b> an editor <span class="arg">office@school.in</span></span>
+          <span class="kbd">Team</span>
+        </div>
+      </div>
+      <div class="pal-site" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>greenfield-school.in</span><span class="live-dot">Live</span></div>
+        <div class="body">
+          <div class="kicker">Greenfield School</div>
+          <h3 id="site-headline">Admissions open for 2027</h3>
+        </div>
+      </div>
+      <div class="pal-foot">
+        <span class="k"><em>click</em> any text to edit</span>
+        <span class="k"><em>⌘S</em> save draft</span>
+        <span class="k"><em>Publish</em> live in seconds</span>
+        <span class="brand-mini"><svg aria-hidden="true"><use href="#logo"/></svg>PanelKit</span>
+      </div>
+    </div>
+
+    <a class="ghost" href="#how">See how it works <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+    <a class="badge" href="https://github.com/shubhkashyap06/Panel-Kit">
+      <span class="mark"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+      <span><small>Source available on GitHub</small><strong>Self-host free, forever</strong></span>
+    </a>
+  </section>
+
+  <div class="works">
+    <div class="wrap">
+      <span class="lbl">Works with</span>
+      <span class="tech">Plain HTML</span><span class="tech">WordPress</span><span class="tech">Webflow</span><span class="tech">React</span><span class="tech">Next.js</span><span class="tech">Vue</span><span class="tech">Python</span>
+    </div>
+  </div>
+
+  <!-- ================================================================ how -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">How it works</div>
+        <h2 class="h2">From any website to editable, in three steps.</h2>
+        <p class="lede">No rebuild of your site and no new framework. Mark the parts that should be editable, and hand over the keys.</p>
+      </div>
+      <div class="steps">
+        <article class="card reveal">
+          <div class="num">01 · Connect</div>
+          <h3>Add one script tag</h3>
+          <p>Mark editable parts with <code>data-cms</code>. Fallback text stays in place until content loads.</p>
+<pre class="code"><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"…/embed.js"</span>
+  <span class="a">data-site</span>=<span class="s">"greenfield"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="t">&lt;h1</span> <span class="a">data-cms</span>=<span class="s">"hero"</span>
+    <span class="a">data-field</span>=<span class="s">"headline"</span><span class="t">&gt;</span>
+  Welcome<span class="t">&lt;/h1&gt;</span></pre>
+        </article>
+        <article class="card reveal">
+          <div class="num">02 · Edit</div>
+          <h3>Click anything to change it</h3>
+          <p>Your client opens their real website inside PanelKit and clicks the text or photo they want to change. Drafts save as they type, with <code>⌘S</code> to save at once.</p>
+        </article>
+        <article class="card reveal">
+          <div class="num">03 · Publish</div>
+          <h3>Live in seconds</h3>
+          <p>One click publishes. The site picks up the change within seconds, with no redeploy. Every publish keeps a version you can restore.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ features -->
+  <section class="section" id="product" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Product</div>
+        <h2 class="h2">Everything a client needs. Nothing they'll break.</h2>
+        <p class="lede">A calm dashboard for the people who write the content, with guard rails built in.</p>
+      </div>
+      <div class="features reveal">
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-cursor"/></svg></div><h3>Live site editor</h3><p>Edit on the real page, not in a form. Click a heading, change it, see it in place.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-history"/></svg></div><h3>Drafts and version history</h3><p>Drafts never leak to the public site. Any version can be restored and published again.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-blocks"/></svg></div><h3>14 field types</h3><p>Text, rich text, images, galleries, links, dates, lists, groups and page blocks.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-image"/></svg></div><h3>Media library</h3><p>Upload once, reuse everywhere. Size limits and safe file types are enforced for you.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-team"/></svg></div><h3>Team and roles</h3><p>Invite editors by email. Owners manage the site; editors manage the words.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-layers"/></svg></div><h3>Many sites, one dashboard</h3><p>Run every client from one place. Start new sites from ready-made starters.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-brush"/></svg></div><h3>White-label</h3><p>Your name and your colour on the dashboard, so clients see your product.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-db"/></svg></div><h3>Your data, your Firebase</h3><p>Content lives in your own Firebase project. No lock-in, and the free tier goes a long way.</p></div>
+        <div class="feature"><div class="fi"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Secure by default</h3><p>Sanitized rich text, per-site isolation, rate limits and invite-only sign-in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ developers -->
+  <section class="section" id="developers">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">For developers</div>
+        <h2 class="h2">Build it your way.</h2>
+        <p class="lede">Drop in the embed for static sites, or pull content into your own components. Same content, four ways in.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A ~9 KB embed script with no dependencies, plus ready-made layouts for lists, cards, galleries and FAQs</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A public REST API that serves published content only, cached at the edge</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A typed JavaScript SDK with React hooks and live updates</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A Python client for scripts, Django and Flask</span></li>
+        </ul>
+      </div>
+      <div class="glass reveal" style="padding: 18px">
+        <div class="tabs" role="tablist" aria-label="Code examples">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="t-html" id="tb-html">HTML</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="t-react" id="tb-react">React</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="t-py" id="tb-py">Python</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="t-rest" id="tb-rest">REST</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="t-html" aria-labelledby="tb-html">
+<pre class="code"><span class="c">&lt;!-- The 3 newest stories, as cards --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">data-cms</span>=<span class="s">"news"</span>
+     <span class="a">data-template</span>=<span class="s">"cards"</span>
+     <span class="a">data-limit</span>=<span class="s">"3"</span><span class="t">&gt;&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Or your own markup --&gt;</span>
+<span class="t">&lt;ul</span> <span class="a">data-cms</span>=<span class="s">"events"</span><span class="t">&gt;</span>
+  <span class="t">&lt;template&gt;&lt;li&gt;</span>{{title}} · {{date:date}}<span class="t">&lt;/li&gt;&lt;/template&gt;</span>
+<span class="t">&lt;/ul&gt;</span></pre>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="t-react" aria-labelledby="tb-react" hidden>
+<pre class="code"><span class="k">import</span> { useCollection } <span class="k">from</span> <span class="s">'@panelkit/client/react'</span>;
+
+<span class="k">export function</span> News() {
+  <span class="k">const</span> { data } = useCollection(<span class="s">'news'</span>, { limit: <span class="a">3</span> });
+  <span class="k">return</span> data?.map((s) =&gt; <span class="t">&lt;Story</span> <span class="a">key</span>={s.id} {...s} <span class="t">/&gt;</span>);
+}</pre>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="t-py" aria-labelledby="tb-py" hidden>
+<pre class="code"><span class="k">from</span> panelkit_cms <span class="k">import</span> PanelKit
+
+cms = PanelKit(site_id=<span class="s">"greenfield"</span>,
+               api_url=<span class="s">"https://cms.example.com"</span>)
+
+<span class="k">for</span> story <span class="k">in</span> cms.collection(<span class="s">"news"</span>, limit=<span class="a">3</span>)[<span class="s">"data"</span>]:
+    print(story[<span class="s">"title"</span>])</pre>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="t-rest" aria-labelledby="tb-rest" hidden>
+<pre class="code"><span class="c"># Published content only. No key needed.</span>
+<span class="k">GET</span> /v1/sites/greenfield/types
+<span class="k">GET</span> /v1/sites/greenfield/content/news?limit=3
+<span class="k">GET</span> /v1/sites/greenfield/content/news/{id}
+<span class="k">GET</span> /v1/sites/greenfield/single/home</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ freelancers -->
+  <section class="section" id="agencies">
+    <div class="wrap split">
+      <div class="glass brandkit reveal">
+        <div class="row2">
+          <span>Your brand:</span>
+          <input id="brand-name" value="Studio North" maxlength="24" aria-label="Dashboard name">
+          <button class="swatch" style="background:#2fa585" data-c="#2fa585" aria-label="Green" aria-pressed="false"></button>
+          <button class="swatch" style="background:#ff6b4a" data-c="#ff6b4a" aria-label="Coral" aria-pressed="true"></button>
+          <button class="swatch" style="background:#3b6cf6" data-c="#3b6cf6" aria-label="Blue" aria-pressed="false"></button>
+          <button class="swatch" style="background:#1b1c1f" data-c="#1b1c1f" aria-label="Black" aria-pressed="false"></button>
+        </div>
+        <div class="mini-dash" id="mini-dash" style="--accent:#ff6b4a">
+          <aside>
+            <div class="mb"><i></i><span id="mini-name">Studio North</span></div>
+            <nav><span class="on">Content</span><span>Media</span><span>Team</span><span>Settings</span></nav>
+          </aside>
+          <main>
+            <h4>Home page</h4>
+            <div class="field">Headline</div>
+            <div class="input">Fresh bread, every morning</div>
+            <div class="field">Opening hours</div>
+            <div class="input">Mon–Sat, 7am to 6pm</div>
+            <span class="btn">Publish</span>
+          </main>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">For freelancers and agencies</div>
+        <h2 class="h2">Set it up once. Hand it to your client.</h2>
+        <p class="lede">Your clients stop emailing you for every typo, and you stop redeploying for them. They get a dashboard with your name on it. Try it: rename it and pick a colour.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Unlimited sites and editors from one install</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Content types fit each client: a bakery's menu, a school's fees, a studio's portfolio</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Invite-only sign-in: clients only ever see their own site</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ setup -->
+  <section class="section" id="setup">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">Set up</div>
+        <h2 class="h2">Your own PanelKit, live in five minutes.</h2>
+        <p class="lede">One guided command sets up a Firebase project and a Vercel deployment in your own accounts. Then it hands you a one-time link to create the owner account.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Runs on the free tiers of Firebase and Vercel</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Keys stay in your accounts, never in a file</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Add <code>--dry-run</code> to see every step first</span></li>
+        </ul>
+      </div>
+      <div class="glass reveal" style="padding: 0; overflow: hidden">
+        <div class="pal-top" style="font-family: var(--mono); font-size: 12px; color: var(--muted)"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Terminal</div>
+<pre class="code" style="border: 0; border-radius: 0; background: transparent; padding: 18px 20px; font-size: 12.5px"><span class="c">$</span> npm run setup
+
+<span class="a">1.</span> Get PanelKit           <span class="s">✓</span> using this checkout
+<span class="a">2.</span> Install                <span class="s">✓</span> installed
+<span class="a">3.</span> Firebase               <span class="s">✓</span> project, web app, database
+                          <span class="s">✓</span> security rules published
+<span class="a">4.</span> Vercel                 <span class="s">✓</span> settings stored (encrypted)
+                          <span class="s">✓</span> deployed
+<span class="a">5.</span> Create your owner account
+
+   <span class="t">https://my-cms.vercel.app/setup?token=…</span>
+
+<span class="s">Done.</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">Pricing</div>
+        <h2 class="h2">Free to self-host. Hosted plans coming soon.</h2>
+        <p class="lede">Run PanelKit on your own Firebase and Vercel at no cost. If you'd rather not run anything, hosted plans are on the way.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Self-hosted</h3>
+          <div class="price"><b>$0</b><span>forever</span></div>
+          <p class="for">For developers and freelancers who are happy to run it themselves.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every feature, unlimited sites</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own Firebase and Vercel</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Set up with one command</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Use it for paid client work</li>
+          </ul>
+          <a class="keycap go" href="#setup"><svg aria-hidden="true"><use href="#i-term"/></svg>Set it up</a>
+        </article>
+        <article class="plan hot reveal">
+          <span class="tag">Coming soon</span>
+          <h3>Cloud</h3>
+          <div class="price"><b>$12</b><span>per site / month</span></div>
+          <p class="for">For people who just want it to work. We run everything.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hosted dashboard and API</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own domain</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Backups and updates included</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Email support</li>
+          </ul>
+          <a class="btn-dark go" href="https://github.com/shubhkashyap06/Panel-Kit">Follow on GitHub <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="plan reveal">
+          <span class="tag">Coming soon</span>
+          <h3>Agency</h3>
+          <div class="price"><b>$49</b><span>per month</span></div>
+          <p class="for">For studios running many client sites under their own brand.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Cloud</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 25 client sites</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your brand on the dashboard</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Priority support</li>
+          </ul>
+          <a class="btn-dark go" href="https://github.com/shubhkashyap06/Panel-Kit">Follow on GitHub <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+      <p class="note center">Hosted plans and prices are planned and may change before launch.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ faq -->
+  <section class="section" id="faq">
+    <div class="wrap center">
+      <div class="reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="h2">Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Do I have to rebuild my website?</summary><p>No. Add the script tag and mark the parts that should be editable with <code>data-cms</code>. The text that's already there stays as a fallback. If you build with React or Next.js, use the SDK instead.</p></details>
+        <details><summary>How fast do changes go live?</summary><p>Within seconds of pressing Publish. Websites read published content from the API, which caches it for about ten seconds. There's no redeploy and no build step.</p></details>
+        <details><summary>Where is my content stored?</summary><p>In your own Firebase project. Your clients' content never passes through anyone else's servers, and you can export it at any time.</p></details>
+        <details><summary>Can I use it for paid client work?</summary><p>Yes. PanelKit is free to self-host under the Elastic License 2.0, including for client projects. The one thing you can't do is sell PanelKit itself as a hosted CMS service.</p></details>
+        <details><summary>What does it cost to run?</summary><p>Nothing for most small sites. It fits within the free tiers of Firebase (Spark) and Vercel (Hobby). Vercel's Hobby plan is for non-commercial use, so client work needs Vercel Pro or another host.</p></details>
+        <details><summary>Can my clients break the site?</summary><p>Not through PanelKit. They only edit the content you made editable, rich text is sanitized, and every publish is versioned, so any change can be rolled back.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ closing -->
+  <section class="closing">
+    <div class="aurora" aria-hidden="true"><i class="blade b1"></i><i class="blade b2"></i><i class="blade b3"></i></div>
+    <h2 class="h2" style="margin-left:auto !important; margin-right:auto !important">Give your clients <span class="warm-word">the keys.</span></h2>
+    <p class="lede" style="margin-left:auto; margin-right:auto">Try the editor on a sample site. It takes thirty seconds and you don't need to sign up.</p>
+    <div class="keys">
+      <a class="keycap" href="demo.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Try the live demo</a>
+      <a class="keycap" href="https://github.com/shubhkashyap06/Panel-Kit"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Panel<span class="kit">Kit</span></span></a>
+    <nav aria-label="Footer">
+      <a href="demo.html">Live demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/shubhkashyap06/Panel-Kit#readme">Docs</a>
+      <a href="https://github.com/shubhkashyap06/Panel-Kit/blob/main/LICENSE">License</a>
+      <a href="https://github.com/shubhkashyap06">Made by Shubh Kashyap</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
