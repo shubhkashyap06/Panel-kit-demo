@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PanelKit live demo: edit a website in real time</title>
+  <meta name="description" content="Edit a sample school website with PanelKit and watch it change as you type. No sign-up; everything stays in your browser.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demo.css">
+</head>
+<body class="demo">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff6b4a"/><stop offset="1" stop-color="#ff2f3a"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1b1d22"/><rect x="8.5" y="7" width="5.5" height="18" rx="2.75" fill="#f7f5f0"/><path d="M16.7 7H18a5.5 5.5 0 0 1 0 11H16.7a1.2 1.2 0 0 1-1.2-1.2V8.2a1.2 1.2 0 0 1 1.2-1.2Z" fill="url(#warm)"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9 17 4a2.1 2.1 0 0 1 3 3l-7.9 7.94"/><path d="M7.07 14.94C5.4 14.94 4 16.3 4 18c0 1.33-2 2-2 2 1 1 2.3 2 4 2a4 4 0 0 0 4-4c0-1.66-1.34-3.06-2.93-3.06Z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 7 17 2.5-7.5L21 11Z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="d-top">
+  <a class="d-back" href="index.html" aria-label="Back to the PanelKit website"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span>Panel<span class="kit">Kit</span></span></a>
+  <span class="d-site"><i></i>Greenfield School</span>
+  <span class="d-note">Demo · changes stay in your browser</span>
+
+  <div class="seg" role="tablist" aria-label="What the preview shows">
+    <button role="tab" aria-selected="true" data-view="draft">Draft</button>
+    <button role="tab" aria-selected="false" data-view="live">Live site</button>
+  </div>
+
+  <div class="d-actions">
+    <button class="icon-btn" id="reset" title="Start over"><svg aria-hidden="true"><use href="#i-reset"/></svg><span class="sr-only">Start over</span></button>
+    <button class="keycap" id="publish" disabled><svg aria-hidden="true"><use href="#i-rocket"/></svg><span id="publish-label">Published</span></button>
+  </div>
+</header>
+
+<div class="d-main">
+  <aside class="d-editor" aria-label="Editor">
+    <nav class="d-tabs" role="tablist" aria-label="Content">
+      <button role="tab" aria-selected="true" data-tab="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Home page</button>
+      <button role="tab" aria-selected="false" data-tab="news"><svg aria-hidden="true"><use href="#i-news"/></svg>News</button>
+      <button role="tab" aria-selected="false" data-tab="theme"><svg aria-hidden="true"><use href="#i-brush"/></svg>Look</button>
+    </nav>
+
+    <div class="d-hint" id="hint">
+      <svg aria-hidden="true"><use href="#i-cursor"/></svg>
+      <span>Type in any field, or <b>click text on the website</b> to jump to it. The site updates as you type.</span>
+      <button class="hint-x" aria-label="Hide tip"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+
+    <section class="d-panel" data-panel="home">
+      <label class="f" data-key="name"><span>School name</span><input data-bind="name" maxlength="40"></label>
+      <label class="f" data-key="headline"><span>Headline</span><input data-bind="headline" maxlength="70"></label>
+      <label class="f" data-key="intro"><span>Introduction</span><textarea data-bind="intro" rows="3" maxlength="240"></textarea></label>
+      <label class="f" data-key="cta"><span>Button text</span><input data-bind="cta" maxlength="28"></label>
+      <div class="f" data-key="photo"><span>Hero picture</span><div class="photos" id="photos" role="radiogroup" aria-label="Hero picture"></div></div>
+      <div class="f" data-key="notice">
+        <span class="f-row">Notice banner <label class="switch"><input type="checkbox" data-bind="noticeOn"><i></i><span class="sr-only">Show notice banner</span></label></span>
+        <input data-bind="notice" maxlength="90">
+      </div>
+    </section>
+
+    <section class="d-panel" data-panel="news" hidden>
+      <p class="d-sub">Stories show on the home page, in this order.</p>
+      <ol class="stories" id="stories"></ol>
+      <button class="btn-dark add" id="add-story"><svg width="15" height="15" aria-hidden="true"><use href="#i-plus"/></svg>Add a story</button>
+    </section>
+
+    <section class="d-panel" data-panel="theme" hidden>
+      <div class="f" data-key="accent"><span>Brand colour</span><div class="colors" id="colors"></div></div>
+      <div class="f" data-key="font"><span>Typeface</span><div class="fonts" id="fonts"></div></div>
+      <div class="f" data-key="radius"><span>Corners <em id="radius-val"></em></span><input type="range" min="0" max="24" step="2" data-bind="radius" aria-label="Corner roundness"></div>
+    </section>
+
+    <section class="d-versions">
+      <h3><svg aria-hidden="true"><use href="#i-history"/></svg>Versions</h3>
+      <ol id="versions"></ol>
+    </section>
+  </aside>
+
+  <section class="d-preview" aria-label="Website preview">
+    <div class="browser">
+      <div class="b-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url"><span class="lock">https://</span>greenfield-school.in</span>
+        <span class="mode-tag" id="mode-tag">Draft preview</span>
+        <span class="devices">
+          <button aria-pressed="true" data-device="desktop" title="Desktop"><svg aria-hidden="true"><use href="#i-desktop"/></svg><span class="sr-only">Desktop</span></button>
+          <button aria-pressed="false" data-device="phone" title="Phone"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="sr-only">Phone</span></button>
+        </span>
+      </div>
+      <div class="b-stage" id="stage">
+        <iframe id="site" title="Greenfield School website (preview)"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/demo-site.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>
