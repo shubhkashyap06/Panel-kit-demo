@@ -32,7 +32,7 @@ body.demo::before { /* a faint warm glow so the app shares the site's mood */
 
 /* ------------------------------------------------------------ editor */
 .d-editor { min-height: 0; overflow-y: auto; border-right: 1px solid var(--line); background: rgba(10, 11, 13, 0.7); padding: 16px 16px 28px; scrollbar-width: thin; scrollbar-color: #2a2b30 transparent; }
-.d-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.d-tabs { position: sticky; top: -16px; z-index: 2; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background-color: rgba(18, 19, 22, 0.92) !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
 .d-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; background: none; padding: 8px 6px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
 .d-tabs button svg { width: 15px; height: 15px; }
 .d-tabs button[aria-selected='true'] { background: rgba(255, 255, 255, 0.09); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
@@ -151,6 +151,7 @@ input[type='range'] { width: 100%; accent-color: var(--coral); }
   .d-main { display: flex; flex-direction: column-reverse; }
   .d-preview { padding: 12px; height: 62vh; flex: none; }
   .d-editor { border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .d-tabs { position: static; }
   .devices { display: none; }
   .url { max-width: none; }
 }
