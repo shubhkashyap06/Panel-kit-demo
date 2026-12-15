@@ -26,15 +26,36 @@
     loop();
   }
 
-  // Code tabs.
-  const tabs = [...document.querySelectorAll('.tab')];
-  tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  // Tabs: each tab list switches only its own panels.
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('.tab')];
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }));
+  });
+
+  // Copy the agent prompt.
+  const copyBtn = document.getElementById('copy-prompt');
+  const prompt = document.getElementById('agent-prompt');
+  if (copyBtn && prompt) {
+    const label = copyBtn.querySelector('span');
+    copyBtn.addEventListener('click', async () => {
+      const text = prompt.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const r = document.createRange(); r.selectNodeContents(prompt);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        document.execCommand('copy');
+      }
+      copyBtn.classList.add('done'); label.textContent = 'Copied';
+      setTimeout(() => { copyBtn.classList.remove('done'); label.textContent = 'Copy prompt'; }, 2000);
     });
-  }));
+  }
 
   // White-label preview.
   const name = document.getElementById('brand-name');
