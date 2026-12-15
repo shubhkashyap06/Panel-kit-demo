@@ -289,6 +289,8 @@ button { font: inherit; color: inherit; }
   overflow-x: auto; white-space: pre;
 }
 .code .t { color: #ff8a6b; } .code .a { color: #ffc27a; } .code .s { color: #f2d6a6; } .code .c { color: #6f7075; } .code .k { color: #ff6b7a; }
+.steps > *, .features > *, .split > *, .plans > * { min-width: 0; }
+.code { max-width: 100%; overflow-x: auto; }
 
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 52px; border-radius: 18px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
 .feature { padding: 28px; background: var(--bg-2); transition: background 0.2s; }
